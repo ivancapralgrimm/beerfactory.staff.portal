@@ -27,7 +27,7 @@ Read-only inspection of Supabase project `oltbkrvernfgymxtsfys`, GitHub branch `
 
 The live ledger has 88 migrations; the repository contains 53 SQL files in `supabase/migrations/`.
 
-36 live migration names have no matching file in that directory:
+37 live migration names have no matching file in that directory:
 
 ```text
 20260915075705_create_beerfactory_core_schema
