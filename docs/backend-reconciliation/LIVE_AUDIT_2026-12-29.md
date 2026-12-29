@@ -97,9 +97,13 @@ The deployed `staff-login` v9 files (`index.ts`, `name-identity.ts`, `rate-limit
 
 The deployed function inventory also includes `staff-login-qa`; treat it as QA-only until its callers and purpose are confirmed.
 
+## Attestation read-only preflight
+
+The repository's existing read-only preflight was executed against live Supabase. It returned 335 questions (328 active, 3 archived, 4 deleted), 349 question revisions, 34 quiz attempts, 4 active canonical tickets, 0 draft tickets, 0 unknown active tickets, 0 invalid ticket totals, 0 missing topic groups, 0 repeated groups across topics, and confirmed the v3 bank RPC is installed. The SQL file's opening comment still says one Bistro draft is expected; live currently has only the four canonical active categories (bar, kitchen, service, wine), so that comment is stale and should be reconciled with the intended ticket plan before the next content release.
+
 ## Supabase findings requiring review
 
-Current Supabase issues report:
+Current Supabase issues report has no critical security findings. Warnings:
 - Leaked-password protection disabled.
 - 43 `SECURITY DEFINER` functions callable by authenticated users.
 
