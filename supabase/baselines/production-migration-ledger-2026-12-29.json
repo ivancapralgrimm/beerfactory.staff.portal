@@ -1,0 +1,596 @@
+{
+  "schema_version": 1,
+  "captured_at": "2026-12-29",
+  "project_ref": "oltbkrvernfgymxtsfys",
+  "repository": "ivancapralgrimm/beerfactory.staff.portal",
+  "branch": "redesign/r40.7-warm-hall-v3",
+  "branch_head_sha": "277469aa82c3da6236848b148109a7edfd13d920",
+  "summary": {
+    "applied_migrations": 88,
+    "repository_migration_files": 53,
+    "missing_source_files": 37,
+    "version_mismatches": 3,
+    "repo_files_not_in_applied_ledger": 2
+  },
+  "applied_migrations": [
+    {
+      "version": "20260915075705",
+      "name": "create_beerfactory_core_schema"
+    },
+    {
+      "version": "20260915075715",
+      "name": "harden_role_helper_permissions"
+    },
+    {
+      "version": "20260915075727",
+      "name": "revoke_internal_rls_helper_execute"
+    },
+    {
+      "version": "20260915075747",
+      "name": "move_rls_helpers_private"
+    },
+    {
+      "version": "20260915083152",
+      "name": "make_personal_code_hash_nullable_for_auth_bootstrap"
+    },
+    {
+      "version": "20260915085215",
+      "name": "add_staff_recovery"
+    },
+    {
+      "version": "20260915090821",
+      "name": "add_staff_recovery_security"
+    },
+    {
+      "version": "20260915090832",
+      "name": "add_recovery_rate_limits"
+    },
+    {
+      "version": "20260915090845",
+      "name": "allow_recovery_hash_helpers_service_only"
+    },
+    {
+      "version": "20260915091615",
+      "name": "complete_staff_recovery_rpc"
+    },
+    {
+      "version": "20260916054436",
+      "name": "fix_recovery_rate_limit_digest_schema"
+    },
+    {
+      "version": "20260916100055",
+      "name": "add_personal_code_hashing"
+    },
+    {
+      "version": "20260916100211",
+      "name": "add_personal_code_recovery_rpc"
+    },
+    {
+      "version": "20260916100248",
+      "name": "stabilize_personal_code_recovery_rate_key"
+    },
+    {
+      "version": "20260916154107",
+      "name": "lock_down_public_pin_hash_functions"
+    },
+    {
+      "version": "20260916154113",
+      "name": "restrict_recovery_rpc_to_anon"
+    },
+    {
+      "version": "20260916172525",
+      "name": "add_staff_profile_fields"
+    },
+    {
+      "version": "20260918130611",
+      "name": "recipe_governance_audit_log"
+    },
+    {
+      "version": "20260918132925",
+      "name": "quiz_attempts_persistence_v2"
+    },
+    {
+      "version": "20260918133220",
+      "name": "training_progress_unique_user_article"
+    },
+    {
+      "version": "20260918133339",
+      "name": "structured_shift_handover"
+    },
+    {
+      "version": "20260918133356",
+      "name": "handover_column_privileges"
+    },
+    {
+      "version": "20260918144815",
+      "name": "admin_delete_staff_user"
+    },
+    {
+      "version": "20260918145708",
+      "name": "shift_workflow_v2"
+    },
+    {
+      "version": "20260918145906",
+      "name": "shift_workflow_local_date_v3"
+    },
+    {
+      "version": "20260918150247",
+      "name": "rls_and_index_hardening_r37"
+    },
+    {
+      "version": "20260919161829",
+      "name": "fix_private_role_helper_execute_permissions"
+    },
+    {
+      "version": "20260922153817",
+      "name": "add_position_aware_shift_v2"
+    },
+    {
+      "version": "20260922153947",
+      "name": "harden_position_shift_v2"
+    },
+    {
+      "version": "20260922154038",
+      "name": "make_position_shift_read_non_destructive"
+    },
+    {
+      "version": "20260922161603",
+      "name": "seed_waiter_manager_demo_shift_checklists"
+    },
+    {
+      "version": "20260922161749",
+      "name": "add_hostess_staff_position"
+    },
+    {
+      "version": "20260922161802",
+      "name": "seed_hostess_demo_shift_checklist"
+    },
+    {
+      "version": "20260922175321",
+      "name": "harden_position_shift_table_privileges"
+    },
+    {
+      "version": "20260922184713",
+      "name": "add_react_handover_create_rpc_and_harden_grants"
+    },
+    {
+      "version": "20260922185135",
+      "name": "reset_handover_and_add_60_day_retention"
+    },
+    {
+      "version": "20260922185826",
+      "name": "revoke_anon_create_handover_execute"
+    },
+    {
+      "version": "20260922191434",
+      "name": "add_web_push_subscriptions"
+    },
+    {
+      "version": "20260922191509",
+      "name": "add_web_push_vapid_config"
+    },
+    {
+      "version": "20260922191810",
+      "name": "normalize_web_push_metadata"
+    },
+    {
+      "version": "20260923174754",
+      "name": "harden_profile_admin_and_update_delete_v2"
+    },
+    {
+      "version": "20260923175915",
+      "name": "restrict_profile_directory_columns"
+    },
+    {
+      "version": "20260923225425",
+      "name": "add_dashboard_upcoming_birthdays_rpc"
+    },
+    {
+      "version": "20260923230336",
+      "name": "extend_dashboard_birthdays_with_age"
+    },
+    {
+      "version": "20260925194859",
+      "name": "add_recipe_editor_access_context"
+    },
+    {
+      "version": "20260928094434",
+      "name": "add_staff_feed_v1"
+    },
+    {
+      "version": "20260928095248",
+      "name": "enable_feed_acknowledgements_realtime"
+    },
+    {
+      "version": "20260928134521",
+      "name": "add_parallel_shift_closing_and_window_summary"
+    },
+    {
+      "version": "20260928135208",
+      "name": "set_position_shift_summary_cron_0300"
+    },
+    {
+      "version": "20260928135336",
+      "name": "harden_feed_shift_followup"
+    },
+    {
+      "version": "20260928141847",
+      "name": "refine_parallel_shift_closing_and_summary"
+    },
+    {
+      "version": "20260928152044",
+      "name": "add_sunday_general_cleaning_foundation"
+    },
+    {
+      "version": "20260928170742",
+      "name": "bfstaff_feed_shift_megapack"
+    },
+    {
+      "version": "20260928203720",
+      "name": "replace_bartender_real_shift_checklist"
+    },
+    {
+      "version": "20260928205509",
+      "name": "replace_hostess_real_shift_checklist"
+    },
+    {
+      "version": "20260928211403",
+      "name": "extend_staff_positions_with_bb"
+    },
+    {
+      "version": "20260928211425",
+      "name": "sync_bf_bb_position_labels_and_self_service"
+    },
+    {
+      "version": "20260929052327",
+      "name": "add_bartender_open_farfas_taps"
+    },
+    {
+      "version": "20260929054930",
+      "name": "add_bartender_bb_checklist_and_bf_writeoffs"
+    },
+    {
+      "version": "20260929072551",
+      "name": "seed_waiter_bb_general_cleaning_and_checklist_editor"
+    },
+    {
+      "version": "20260929072646",
+      "name": "extend_audit_for_checklist_editor"
+    },
+    {
+      "version": "20260929073531",
+      "name": "index_checklist_editor_actor_refs"
+    },
+    {
+      "version": "20260929075258",
+      "name": "restrict_checklist_editor_to_admin"
+    },
+    {
+      "version": "20260929080653",
+      "name": "simplify_access_roles_and_add_recent_attestation_board"
+    },
+    {
+      "version": "20260929102044",
+      "name": "add_checklist_hard_delete_and_purge_demo_definitions"
+    },
+    {
+      "version": "20260929113745",
+      "name": "minimize_checklist_delete_audit_payload"
+    },
+    {
+      "version": "20260929121014",
+      "name": "normalize_checklist_groups_by_position"
+    },
+    {
+      "version": "20260929151936",
+      "name": "expand_senior_access_matrix"
+    },
+    {
+      "version": "20260930151257",
+      "name": "r40_5_knowledge_content_foundation"
+    },
+    {
+      "version": "20260930151818",
+      "name": "r40_5_knowledge_security_hardening"
+    },
+    {
+      "version": "20260930152047",
+      "name": "r40_5_knowledge_legacy_seed_v1"
+    },
+    {
+      "version": "20260930214301",
+      "name": "r40_5_knowledge_integrity_hardening"
+    },
+    {
+      "version": "20261003213857",
+      "name": "grant_authenticated_execute_is_manager_or_admin"
+    },
+    {
+      "version": "20261005101209",
+      "name": "add_staff_login_rate_limit"
+    },
+    {
+      "version": "20261005130639",
+      "name": "attestation_bank_online_editor_foundation"
+    },
+    {
+      "version": "20261005130711",
+      "name": "seed_attestation_bank_from_legacy_json"
+    },
+    {
+      "version": "20261005153815",
+      "name": "attestation_attempt_snapshot_threshold"
+    },
+    {
+      "version": "20261005174308",
+      "name": "attestation_question_subcategories"
+    },
+    {
+      "version": "20261006211201",
+      "name": "attestation_editor_settings_categories"
+    },
+    {
+      "version": "20261007082211",
+      "name": "attestation_category_ticket_sizes"
+    },
+    {
+      "version": "20261007135717",
+      "name": "retire_legacy_shift_rpcs"
+    },
+    {
+      "version": "20261014195242",
+      "name": "bfstaff_r406_backup_before_independent_tickets"
+    },
+    {
+      "version": "20261014195301",
+      "name": "attestation_independent_tickets_v3"
+    },
+    {
+      "version": "20261017191535",
+      "name": "r406_delete_attestation_tickets_v4_6"
+    },
+    {
+      "version": "20261103185831",
+      "name": "r407_core_connections"
+    },
+    {
+      "version": "20261103194544",
+      "name": "r407_history_retention_60d_floor10"
+    },
+    {
+      "version": "20261115204807",
+      "name": "stage_bfstaff_nocodb_snapshot"
+    },
+    {
+      "version": "20261116075724",
+      "name": "bfstaff_supabase_recipe_runtime"
+    }
+  ],
+  "repository_migration_files": [
+    "20260922153817_add_position_aware_shift_v2.sql",
+    "20260922153947_harden_position_shift_v2.sql",
+    "20260922154038_make_position_shift_read_non_destructive.sql",
+    "20260922161603_seed_waiter_manager_demo_shift_checklists.sql",
+    "20260922161749_add_hostess_staff_position.sql",
+    "20260922161802_seed_hostess_demo_shift_checklist.sql",
+    "20260922175321_harden_position_shift_table_privileges.sql",
+    "20260922184713_add_react_handover_create_rpc_and_harden_grants.sql",
+    "20260922185135_reset_handover_and_add_60_day_retention.sql",
+    "20260922185826_revoke_anon_create_handover_execute.sql",
+    "20260922191434_add_web_push_subscriptions.sql",
+    "20260922191509_add_web_push_vapid_config.sql",
+    "20260922191810_normalize_web_push_metadata.sql",
+    "20260923174754_harden_profile_admin_and_update_delete_v2.sql",
+    "20260923175915_restrict_profile_directory_columns.sql",
+    "20260923225425_add_dashboard_upcoming_birthdays_rpc.sql",
+    "20260923230336_extend_dashboard_birthdays_with_age.sql",
+    "20260924182000_add_profile_position_shift_window_limit.sql",
+    "20260925194859_add_recipe_editor_access_context.sql",
+    "20260928203720_replace_bartender_real_shift_checklist.sql",
+    "20260928205509_replace_hostess_real_shift_checklist.sql",
+    "20260928211403_extend_staff_positions_with_bb.sql",
+    "20260928211425_sync_bf_bb_position_labels_and_self_service.sql",
+    "20260928230000_bfstaff_feed_shift_megapack.sql",
+    "20260929052327_add_bartender_open_farfas_taps.sql",
+    "20260929054930_add_bartender_bb_checklist_and_bf_writeoffs.sql",
+    "20260929072551_seed_waiter_bb_general_cleaning_and_checklist_editor.sql",
+    "20260929072646_extend_audit_for_checklist_editor.sql",
+    "20260929073531_index_checklist_editor_actor_refs.sql",
+    "20260929075258_restrict_checklist_editor_to_admin.sql",
+    "20260929080653_simplify_access_roles_and_add_recent_attestation_board.sql",
+    "20260929102044_add_checklist_hard_delete_and_purge_demo_definitions.sql",
+    "20260929113745_minimize_checklist_delete_audit_payload.sql",
+    "20260929121014_normalize_checklist_groups_by_position.sql",
+    "20260929151936_expand_senior_access_matrix.sql",
+    "20260930151257_r40_5_knowledge_content_foundation.sql",
+    "20260930151818_r40_5_knowledge_security_hardening.sql",
+    "20260930152047_r40_5_knowledge_legacy_seed_v1.sql",
+    "20260930214301_r40_5_knowledge_integrity_hardening.sql",
+    "20261003213857_grant_authenticated_execute_is_manager_or_admin.sql",
+    "20261005101209_add_staff_login_rate_limit.sql",
+    "20261005130639_attestation_bank_online_editor_foundation.sql",
+    "20261005130711_seed_attestation_bank_from_legacy_json.sql",
+    "20261005153815_attestation_attempt_snapshot_threshold.sql",
+    "20261005174308_attestation_question_subcategories.sql",
+    "20261006211201_attestation_editor_settings_categories.sql",
+    "20261007082211_attestation_category_ticket_sizes.sql",
+    "20261007135717_retire_legacy_shift_rpcs.sql",
+    "20261012120000_attestation_independent_tickets_v3.sql",
+    "20261016221500_r406_attestation_save_safeupdate_fix.sql",
+    "20261017080000_r406_delete_attestation_tickets_v4_6.sql",
+    "20261103185831_r407_core_connections.sql",
+    "20261103194544_r407_history_retention_60d_floor10.sql"
+  ],
+  "applied_without_matching_repository_source": [
+    {
+      "version": "20260915075705",
+      "name": "create_beerfactory_core_schema"
+    },
+    {
+      "version": "20260915075715",
+      "name": "harden_role_helper_permissions"
+    },
+    {
+      "version": "20260915075727",
+      "name": "revoke_internal_rls_helper_execute"
+    },
+    {
+      "version": "20260915075747",
+      "name": "move_rls_helpers_private"
+    },
+    {
+      "version": "20260915083152",
+      "name": "make_personal_code_hash_nullable_for_auth_bootstrap"
+    },
+    {
+      "version": "20260915085215",
+      "name": "add_staff_recovery"
+    },
+    {
+      "version": "20260915090821",
+      "name": "add_staff_recovery_security"
+    },
+    {
+      "version": "20260915090832",
+      "name": "add_recovery_rate_limits"
+    },
+    {
+      "version": "20260915090845",
+      "name": "allow_recovery_hash_helpers_service_only"
+    },
+    {
+      "version": "20260915091615",
+      "name": "complete_staff_recovery_rpc"
+    },
+    {
+      "version": "20260916054436",
+      "name": "fix_recovery_rate_limit_digest_schema"
+    },
+    {
+      "version": "20260916100055",
+      "name": "add_personal_code_hashing"
+    },
+    {
+      "version": "20260916100211",
+      "name": "add_personal_code_recovery_rpc"
+    },
+    {
+      "version": "20260916100248",
+      "name": "stabilize_personal_code_recovery_rate_key"
+    },
+    {
+      "version": "20260916154107",
+      "name": "lock_down_public_pin_hash_functions"
+    },
+    {
+      "version": "20260916154113",
+      "name": "restrict_recovery_rpc_to_anon"
+    },
+    {
+      "version": "20260916172525",
+      "name": "add_staff_profile_fields"
+    },
+    {
+      "version": "20260918130611",
+      "name": "recipe_governance_audit_log"
+    },
+    {
+      "version": "20260918132925",
+      "name": "quiz_attempts_persistence_v2"
+    },
+    {
+      "version": "20260918133220",
+      "name": "training_progress_unique_user_article"
+    },
+    {
+      "version": "20260918133339",
+      "name": "structured_shift_handover"
+    },
+    {
+      "version": "20260918133356",
+      "name": "handover_column_privileges"
+    },
+    {
+      "version": "20260918144815",
+      "name": "admin_delete_staff_user"
+    },
+    {
+      "version": "20260918145708",
+      "name": "shift_workflow_v2"
+    },
+    {
+      "version": "20260918145906",
+      "name": "shift_workflow_local_date_v3"
+    },
+    {
+      "version": "20260918150247",
+      "name": "rls_and_index_hardening_r37"
+    },
+    {
+      "version": "20260919161829",
+      "name": "fix_private_role_helper_execute_permissions"
+    },
+    {
+      "version": "20260928094434",
+      "name": "add_staff_feed_v1"
+    },
+    {
+      "version": "20260928095248",
+      "name": "enable_feed_acknowledgements_realtime"
+    },
+    {
+      "version": "20260928134521",
+      "name": "add_parallel_shift_closing_and_window_summary"
+    },
+    {
+      "version": "20260928135208",
+      "name": "set_position_shift_summary_cron_0300"
+    },
+    {
+      "version": "20260928135336",
+      "name": "harden_feed_shift_followup"
+    },
+    {
+      "version": "20260928141847",
+      "name": "refine_parallel_shift_closing_and_summary"
+    },
+    {
+      "version": "20260928152044",
+      "name": "add_sunday_general_cleaning_foundation"
+    },
+    {
+      "version": "20261014195242",
+      "name": "bfstaff_r406_backup_before_independent_tickets"
+    },
+    {
+      "version": "20261115204807",
+      "name": "stage_bfstaff_nocodb_snapshot"
+    },
+    {
+      "version": "20261116075724",
+      "name": "bfstaff_supabase_recipe_runtime"
+    }
+  ],
+  "version_mismatches": [
+    {
+      "applied_version": "20260928170742",
+      "name": "bfstaff_feed_shift_megapack",
+      "repository_file": "20260928230000_bfstaff_feed_shift_megapack.sql"
+    },
+    {
+      "applied_version": "20261014195301",
+      "name": "attestation_independent_tickets_v3",
+      "repository_file": "20261012120000_attestation_independent_tickets_v3.sql"
+    },
+    {
+      "applied_version": "20261017191535",
+      "name": "r406_delete_attestation_tickets_v4_6",
+      "repository_file": "20261017080000_r406_delete_attestation_tickets_v4_6.sql"
+    }
+  ],
+  "repository_files_not_in_applied_ledger": [
+    "20260924182000_add_profile_position_shift_window_limit.sql",
+    "20261016221500_r406_attestation_save_safeupdate_fix.sql"
+  ],
+  "warning": "Read-only snapshot of the live migration ledger and repository file inventory. This is not a migration plan. Do not replay, delete, rename, or edit the live migration ledger from this manifest."
+}
