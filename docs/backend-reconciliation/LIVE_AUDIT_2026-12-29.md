@@ -110,7 +110,16 @@ A direct privilege inventory confirms these functions are not callable by `anon`
 The live database contains:
 - `bfstaff_nocodb`: 7 tables; snapshot includes 226 records, 296 files, 510 file references, 27 artifacts, 2 sources, 1 snapshot and 1 upload session.
 - `bfstaff_recipes`: 7 tables; 226 recipe rows, 340 photo rows, 297 file rows, 2 operations, 1 configuration row and 1 cleanup job.
-- The counts are not proof that the two recipe stores are equivalent. Next compare stable source IDs, normalized fields, photo identities/checksums, reference integrity and outstanding operations before declaring a cutover.
+- Stable source reconciliation was run read-only: all 226 NocoDB records match all 226 Supabase recipe rows by source + record ID; 0 source records are missing and 0 Supabase rows are extra.
+- The snapshot's expected photo-reference set and live photo-reference set match exactly (0 missing and 0 unexpected); there are 340 expected references across original/card-cover/small/tiny variants, including 85 original-photo links.
+- Storage metadata shows 296 objects, 296 ready recipe-file rows and 296 verified source-file rows; 0 referenced files are missing from Storage and 0 bucket objects lack ready metadata. This verifies metadata/path coverage, not byte-level SHA-256 of every downloaded object.
+- Recipe configuration currently has `write_ready=false`, `cleanup_ready=true`, `ever_writable=false`; both seed operations are completed and the one cleanup job is completed. This is a staged import, not an activated write cutover.
+- The current app still routes recipe GETs and admin mutations through the Cloudflare Worker (`config.recipeApiBase` → `/menu` and `/admin/recipes/*`); the Worker uses the existing NocoDB source. The new `bfstaff-recipes` Edge Function is not referenced by the app or Worker source. Do not infer that recipes have switched to Supabase just because the rows and photos were imported.
+- Next compare normalized recipe fields and byte-level checksums through a controlled server-side verification path, confirm Worker/NocoDB writes are serialized and recoverable, then implement a tested read/write routing cutover with a rollback switch.
+
+## Recipe routing evidence
+
+The r40.7 app config still points `recipeApiBase` at the Cloudflare Worker (same-origin `/api/recipes` on Vercel, with direct Worker fallback). `loadRecipes()` fetches `/menu` from that base; `recipe-admin-api.ts` sends create/update/archive/delete to the same Worker under `/admin/recipes/*`. A repository code search found no reference to the `bfstaff-recipes` Edge Function URL or slug in the app/Worker. Therefore the imported Supabase recipe schema is staged and not the current app's source of truth.
 
 ## Next work sequence
 
